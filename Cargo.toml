@@ -4,7 +4,6 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
-serenity = "0.12.4"
 tokio = { version = "1.47.1", features = ["rt-multi-thread", "time"] }
 chrono = "0.4.41"
 toml = "0.9.5"
@@ -17,6 +16,9 @@ tracing-subscriber = { version = "0.3.19", features = ["env-filter"] }
 time = { version = "0.3.44", features = ["local-offset"] }
 color-eyre = "0.6.5"
 sqlx = { version = "0.8.6", features = ["json", "macros", "migrate", "postgres", "runtime-tokio", "time"], default-features = false}
-poise = { version = "0.6.1", default-features = false, features = ["cache", "chrono"] }
+
+serenity = { version = "0.12.5", default-features = false, features = ["client", "gateway", "native_tls_backend", "model"] } # Ensure eModi certs are not active
+poise = { version = "0.6.2", default-features = false }
+
 itertools = "0.14.0"
 dashmap = "6.2.1"
