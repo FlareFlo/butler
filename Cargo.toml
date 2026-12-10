@@ -18,7 +18,8 @@ color-eyre = "0.6.5"
 sqlx = { version = "0.8.6", features = ["json", "macros", "migrate", "postgres", "runtime-tokio", "time"], default-features = false}
 
 serenity = { version = "0.12.5", default-features = false, features = ["client", "gateway", "native_tls_backend", "model"] } # Ensure eModi certs are not active
-poise = { version = "0.6.2", default-features = false }
+poise = { version = "0.7.1", default-features = false, features = ["cache", "chrono"] }
 
 itertools = "0.14.0"
 dashmap = "6.2.1"
+
