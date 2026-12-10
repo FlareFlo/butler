@@ -52,7 +52,7 @@ impl Handler {
             return Ok(());
         }
         info!(
-            "{} just joined, their account was created at: {}",
+            "{} just messaged, their account was created at: {}",
             user.name, created_at
         );
 
