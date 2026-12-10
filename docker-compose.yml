@@ -5,10 +5,12 @@ services:
       dockerfile: Dockerfile
     volumes:
       - ./config.toml:/usr/src/app/config.toml:ro
+      - /etc/ssl/certs:/etc/ssl/host-certs:ro
     depends_on:
       - db
     environment:
       - DATABASE_URL=postgresql://botuser:botpassword@db:5432/botdb
+      - SSL_CERT_FILE=/etc/ssl/host-certs/ca-certificates.crt
     restart: unless-stopped
     networks:
       - internal
