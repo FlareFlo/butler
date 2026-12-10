@@ -10,7 +10,7 @@ COPY ./.sqlx ./.sqlx
 ARG SQLX_OFFLINE=true
 
 # Build
-RUN cargo build --release
+RUN cargo build --release --locked
 
 FROM docker.io/debian:bookworm-slim
 WORKDIR /usr/src/app
