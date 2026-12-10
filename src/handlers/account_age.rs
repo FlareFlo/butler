@@ -16,6 +16,12 @@ impl Handler {
         let Some(guild_id) = msg.guild_id else {
             return Ok(());
         };
+
+        // Skip webhooks and bots
+        if msg.webhook_id.is_some() || msg.author.bot {
+            return Ok(());
+        }
+
         self.check_account_age(ctx, &msg.author, guild_id).await
     }
 
